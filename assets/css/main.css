@@ -310,10 +310,33 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.015em; }
 .verse cite { font-style: normal; }
 .verse--large p { font-size: clamp(2rem, 1.2rem + 3.2vw, 4rem); line-height: 1.12; max-width: 26ch; }
 
-.today__grid { display: grid; gap: 28px clamp(32px, 6vw, 96px); grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); align-items: start; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 2.8vw, 36px); }
+.hero__actions .btn--main { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.hero__actions .btn--quiet { background: transparent; color: inherit; border-color: currentColor; }
+.hero__actions .btn:hover, .hero__actions .btn:focus-visible { background: var(--white); color: var(--ink); border-color: var(--white); }
+.on-dark .hero :focus-visible { outline-color: var(--white); }
+section[id] { scroll-margin-top: var(--hh); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* A word for today: the verse on a dark card, then what it means for the day on a card in the study's colour */
+.today { background: var(--off-white); }
+.today__grid { display: grid; gap: 32px clamp(28px, 4vw, 56px); grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; }
+.today__item { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 .today__item[hidden] { display: none; }
-.today__line { margin-top: 28px; padding-top: 20px; border-top: var(--border); font-size: var(--fs-lead); line-height: 1.5; max-width: 44ch; }
-.today .btn { margin-top: 24px; }
+.today__card { display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); border: var(--border); }
+.today__card--verse { background: var(--night); color: var(--white); border-color: var(--night); }
+.today__card--day { background: var(--c, var(--yellow)); box-shadow: var(--hard-shadow); }
+.today__label { display: flex; align-items: center; gap: 10px; margin-bottom: clamp(20px, 2.4vw, 32px); font: 500 var(--fs-note) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+.today__label::before { content: ""; width: 12px; height: 12px; background: var(--yellow); }
+.today__card--day .today__label::before { background: var(--ink); }
+.today__card .verse { margin-block: auto; }
+.today__card .verse p { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.25; }
+.today__card .verse footer { margin-top: 20px; color: var(--yellow); }
+.today__arrow { z-index: 1; display: grid; place-items: center; align-self: center; width: 48px; height: 48px; margin-inline: -14px; background: var(--yellow); border: var(--border); }
+.today__topic { font: 400 var(--fs-h3) / 1.08 var(--f-display); letter-spacing: -.015em; text-transform: uppercase; }
+.today__line { margin-top: 16px; font-size: var(--fs-lead); line-height: 1.5; }
+.today .btn { align-self: start; margin-top: auto; }
+.today__line { margin-bottom: 28px; }
 
 .start { border-top: var(--border-soft); }
 .hub-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(28px, 3.5vw, 48px); padding: 0; list-style: none; }
@@ -381,6 +404,10 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.015em; }
 }
 @media (width <= 900px) {
   .today__grid, .trust__grid { grid-template-columns: 1fr; }
+}
+@media (width <= 700px) {
+  .today__item { grid-template-columns: 1fr; }
+  .today__arrow { justify-self: center; margin: -14px 0; rotate: 90deg; }
 }
 @media (width <= 600px) {
   .hub-grid, .q-grid, .trust__list { grid-template-columns: 1fr; }
