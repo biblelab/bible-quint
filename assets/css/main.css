@@ -353,6 +353,8 @@ section[id] { scroll-margin-top: var(--hh); }
   border: var(--border); background: var(--c); text-decoration: none;
   transition: transform .2s var(--ease), box-shadow .2s var(--ease);
 }
+.hub-card__art { display: block; margin: -6px -8px 14px; }
+.hub-card__art img { display: block; width: 100%; height: auto; }
 .hub-card__name { font: 400 clamp(1.75rem, 1.4rem + .9vw, 2.25rem) / 1 var(--f-display); text-transform: uppercase; letter-spacing: -.01em; }
 .hub-card__line { margin-top: 10px; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
 .hub-card--play { background: var(--ink); color: var(--white); }
