@@ -335,8 +335,8 @@ section[id] { scroll-margin-top: var(--hh); }
 .today__card .verse { margin-block: auto; }
 .today__card .verse p { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.25; }
 .today__card .verse footer { margin-top: 20px; }
-/* The arrow leaves the verse card 20px above its bottom edge and reaches the next card 20px below its top edge */
-.today__arrow { position: relative; align-self: stretch; width: 104px; margin: 20px 10px; }
+/* The arrow leaves the verse card 100px above its bottom edge and reaches the next card 100px below its top edge */
+.today__arrow { position: relative; align-self: stretch; width: 104px; margin: 100px 10px; }
 .today__wave { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .today__head { position: absolute; top: -9px; right: -2px; }
 .today__topic { font: 400 var(--fs-h3) / 1.08 var(--f-display); letter-spacing: -.015em; text-transform: uppercase; }
