@@ -7,8 +7,7 @@
 
   const topicsBtn = header.querySelector('[data-open="topics"]');
   const menuBtn = header.querySelector('[data-open="menu"]');
-  const findBtn = header.querySelector('[data-open="find"]');
-  const openers = [topicsBtn, menuBtn, findBtn].filter(Boolean);
+  const openers = [topicsBtn, menuBtn].filter(Boolean);
   const input = panel.querySelector('#topic-find');
   const empty = panel.querySelector('.finder__empty');
   const tiles = [...panel.querySelectorAll('.hub-tile')];
@@ -17,12 +16,11 @@
 
   const isOpen = () => !panel.hidden;
 
-  function open(btn, focusFind) {
+  function open(btn) {
     panel.hidden = false;
     opener = btn;
     openers.forEach(b => b.setAttribute('aria-expanded', String(b === btn)));
     if (phone.matches) html.classList.add('menu-open');
-    if (focusFind) input.focus();
   }
 
   function close(returnFocus) {
@@ -36,7 +34,7 @@
 
   openers.forEach(btn => btn.addEventListener('click', () => {
     if (isOpen() && opener === btn) close(false);
-    else open(btn, btn === findBtn);
+    else open(btn);
   }));
 
   document.addEventListener('keydown', e => {
