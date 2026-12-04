@@ -92,6 +92,34 @@
     words.forEach((el, i) => { el.hidden = i !== day % words.length; });
   }
 
+  // Opening headline: the two words change together, and the reader can pause them
+  const swaps = [...document.querySelectorAll('.swap')].map(el => [...el.children]);
+  const toggle = document.querySelector('[data-swap-toggle]');
+  if (swaps.length && toggle) {
+    let i = 0, timer = null, paused = false;
+    const step = () => {
+      const next = (i + 1) % swaps[0].length;
+      swaps.forEach(words => {
+        words.forEach(w => w.classList.remove('is-out'));
+        words[i].classList.replace('is-on', 'is-out');
+        words[next].classList.add('is-on');
+      });
+      i = next;
+    };
+    const run = () => {
+      clearInterval(timer);
+      timer = paused || document.hidden ? null : setInterval(step, 3200);
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      toggle.textContent = paused ? 'Play the words' : 'Pause the words';
+      run();
+    });
+    document.addEventListener('visibilitychange', run);
+    run();
+  }
+
   document.querySelectorAll('.q-card').forEach(card => {
     const front = card.querySelector('.q-card__front');
     const back = card.querySelector('.q-card__back');

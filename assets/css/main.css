@@ -280,7 +280,16 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.015em; }
 .band__lead { margin-top: 12px; font-size: var(--fs-lead); max-width: 46ch; }
 
 .hero { background: var(--yellow); padding-block: clamp(56px, 8vw, 112px) var(--section); }
-.hero h1 { font-size: clamp(2.75rem, 1.1rem + 6.4vw, 7rem); line-height: .96; max-width: 19ch; }
+.hero h1 { font-size: clamp(2.75rem, 1.1rem + 6.4vw, 7rem); line-height: 1.02; }
+.hero__line { display: block; }
+.swap { display: inline-grid; vertical-align: top; }
+.swap > span { grid-area: 1 / 1; justify-self: start; opacity: 0; transform: translateY(.3em); transition: opacity .25s ease-out, transform .25s ease-out; }
+.swap > .is-on { opacity: 1; transform: none; transition: opacity .45s var(--ease), transform .55s var(--ease); }
+.swap > .is-out { transform: translateY(-.3em); }
+.swap--god > span { padding: .02em .16em 0; margin-left: -.04em; background: var(--ink); color: var(--yellow); }
+.swap--god > .is-on { transition-delay: .18s; }
+@media (prefers-reduced-motion: reduce) { .swap > span, .swap > .is-out { transform: none; } }
+.hero__pause { margin-top: 14px; padding: 8px 0; min-height: 44px; background: none; border: 0; font: 400 14px/1 var(--f-sans); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .hero__lead { margin-top: clamp(20px, 2.4vw, 32px); font-size: var(--fs-lead); line-height: 1.5; max-width: 34ch; }
 .hero__ask { margin-top: clamp(40px, 5vw, 72px); font: 500 var(--fs-h5) / 1.3 var(--f-sans); text-transform: none; letter-spacing: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; padding: 0; list-style: none; }
