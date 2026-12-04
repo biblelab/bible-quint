@@ -92,11 +92,10 @@
     words.forEach((el, i) => { el.hidden = i !== day % words.length; });
   }
 
-  // Opening headline: the two words change together, and the reader can pause them
+  // Opening headline: the two words change together. Readers who ask for less motion keep the first pair.
   const swaps = [...document.querySelectorAll('.swap')].map(el => [...el.children]);
-  const toggle = document.querySelector('[data-swap-toggle]');
-  if (swaps.length && toggle) {
-    let i = 0, timer = null, paused = false;
+  if (swaps.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let i = 0, timer = null;
     const step = () => {
       const next = (i + 1) % swaps[0].length;
       swaps.forEach(words => {
@@ -108,14 +107,8 @@
     };
     const run = () => {
       clearInterval(timer);
-      timer = paused || document.hidden ? null : setInterval(step, 3200);
+      timer = document.hidden ? null : setInterval(step, 3200);
     };
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      paused = !paused;
-      toggle.textContent = paused ? 'Play the words' : 'Pause the words';
-      run();
-    });
     document.addEventListener('visibilitychange', run);
     run();
   }
