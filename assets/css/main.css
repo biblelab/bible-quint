@@ -322,7 +322,9 @@ section[id] { scroll-margin-top: var(--hh); }
 .today { background: var(--off-white); }
 .today__grid { display: grid; gap: clamp(28px, 3.4vw, 44px); }
 .today__intro h2, .today__intro .band__lead { max-width: none; }
+.today__intro { text-align: center; }
 .today__intro .band__lead { font-size: 18px; }
+@media (width > 900px) { .today__items { width: 80%; margin-inline: auto; } }
 .today__item { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 .today__item[hidden] { display: none; }
 .today__card { display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); border: var(--border); }
