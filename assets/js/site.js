@@ -80,3 +80,32 @@
     update();
   }
 })();
+
+// Home: a different verse each day, and question cards that turn over
+(() => {
+  document.documentElement.classList.add('js');
+
+  const words = [...document.querySelectorAll('.today__item')];
+  if (words.length) {
+    const d = new Date();
+    const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    words.forEach((el, i) => { el.hidden = i !== day % words.length; });
+  }
+
+  document.querySelectorAll('.q-card').forEach(card => {
+    const front = card.querySelector('.q-card__front');
+    const back = card.querySelector('.q-card__back');
+    const turn = card.querySelector('.q-card__turn');
+    const set = (turned, focus) => {
+      card.classList.toggle('is-turned', turned);
+      turn.setAttribute('aria-expanded', String(turned));
+      front.inert = turned;
+      back.inert = !turned;
+      if (focus) (turned ? back : turn).focus({ preventScroll: true });
+    };
+    set(false, false);
+    turn.addEventListener('click', () => set(true, true));
+    card.querySelector('.q-card__return').addEventListener('click', () => set(false, true));
+    back.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); set(false, true); } });
+  });
+})();
