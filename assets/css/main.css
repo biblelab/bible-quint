@@ -335,7 +335,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .today__card .verse { margin-block: auto; }
 .today__card .verse p { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.25; }
 .today__card .verse footer { margin-top: 20px; }
-.today__arrow { z-index: 1; display: grid; place-items: center; align-self: center; width: 48px; height: 48px; margin-inline: -14px; background: var(--yellow); border: var(--border); }
+.today__arrow { display: grid; place-items: center; align-self: center; margin-inline: 14px; }
 .today__topic { font: 400 var(--fs-h3) / 1.08 var(--f-display); letter-spacing: -.015em; text-transform: uppercase; }
 .today__line { margin-top: 16px; font-size: 18px; line-height: 1.5; }
 .today .btn { align-self: start; margin-top: auto; }
@@ -410,7 +410,7 @@ section[id] { scroll-margin-top: var(--hh); }
 }
 @media (width <= 700px) {
   .today__item { grid-template-columns: 1fr; }
-  .today__arrow { justify-self: center; margin: -14px 0; rotate: 90deg; }
+  .today__arrow { justify-self: center; margin: 26px 0; rotate: 90deg; }
 }
 @media (width <= 600px) {
   .hub-grid, .q-grid, .trust__list { grid-template-columns: 1fr; }
