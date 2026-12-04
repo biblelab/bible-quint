@@ -12,6 +12,7 @@
   --off-white: #f3f2f0;
   --muted: #5b5a5e;
   --yellow: #f7d545;
+  --lime-green: #c4e456;
   --red: #b3001b;
   --green: #004e35;
   --night: #092332;
@@ -286,7 +287,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.015em; }
 .swap > span { grid-area: 1 / 1; justify-self: start; opacity: 0; transform: translateY(.3em); transition: opacity .25s ease-out, transform .25s ease-out; }
 .swap > .is-on { opacity: 1; transform: none; transition: opacity .45s var(--ease), transform .55s var(--ease); }
 .swap > .is-out { transform: translateY(-.3em); }
-.swap--god > span { padding: .02em .16em 0; margin-left: -.04em; background: var(--ink); color: var(--yellow); }
+.swap--god > span { padding: .02em .16em 0; margin-left: -.04em; background: var(--ink); color: var(--tone, var(--yellow)); }
 .swap--god > .is-on { transition-delay: .18s; }
 @media (prefers-reduced-motion: reduce) { .swap > span, .swap > .is-out { transform: none; } }
 .hero__pause { margin-top: 14px; padding: 8px 0; min-height: 44px; background: none; border: 0; font: 400 14px/1 var(--f-sans); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
