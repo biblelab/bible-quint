@@ -113,6 +113,26 @@
     run();
   }
 
+  // Topic cards: while the next card slides up over a card, the covered one shrinks a little and dims (--p goes from 0 to 1)
+  const stack = [...document.querySelectorAll('.hub-card')];
+  if (stack.length > 1) {
+    let waiting = false;
+    const cover = () => {
+      waiting = false;
+      stack.forEach((card, i) => {
+        const next = stack[i + 1];
+        if (!next) return;
+        const h = card.offsetHeight;
+        const p = Math.min(1, Math.max(0, (card.getBoundingClientRect().top + h - next.getBoundingClientRect().top) / h));
+        card.style.setProperty('--p', p.toFixed(3));
+      });
+    };
+    const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(cover); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    cover();
+  }
+
   document.querySelectorAll('.q-card').forEach(card => {
     const front = card.querySelector('.q-card__front');
     const back = card.querySelector('.q-card__back');
