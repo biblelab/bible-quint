@@ -129,9 +129,9 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.015em; }
 .nav { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 32px); }
 /* Each item sits on a line: grey at rest, ink on hover, when open and on the current page */
 .nav__link {
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 0 8px;
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 0 4px;
   border: 0; border-bottom: 2px solid var(--line); background: none;
-  font: 500 clamp(.875rem, .83rem + .19vw, 1rem) / 1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  font: 500 clamp(.8125rem, .79rem + .1vw, .875rem) / 1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
   transition: border-color .3s var(--ease);
 }
 .nav__link:hover, .nav__link[aria-expanded="true"], .nav__link[aria-current="page"] { border-bottom-color: var(--ink); }
