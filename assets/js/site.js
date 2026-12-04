@@ -1,4 +1,4 @@
-// Bible Quint: header (Topics panel, phone menu, topic finder) and the reading bar.
+// Bible Quint: header (Topics panel, phone menu) and the reading bar.
 (() => {
   const html = document.documentElement;
   const header = document.querySelector('.site-header');
@@ -8,9 +8,6 @@
   const topicsBtn = header.querySelector('[data-open="topics"]');
   const menuBtn = header.querySelector('[data-open="menu"]');
   const openers = [topicsBtn, menuBtn].filter(Boolean);
-  const input = panel.querySelector('#topic-find');
-  const empty = panel.querySelector('.finder__empty');
-  const tiles = [...panel.querySelectorAll('.hub-tile')];
   const phone = window.matchMedia('(width <= 760px)');
   let opener = null;
 
@@ -66,26 +63,6 @@
     const on = tile.classList.toggle('is-open');
     btn.setAttribute('aria-expanded', String(on));
   }));
-
-  // Topic finder: filters the studies by name as the reader types
-  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, "'").trim();
-  input.addEventListener('input', () => {
-    const q = norm(input.value);
-    panel.classList.toggle('is-filtering', q.length > 0);
-    let any = false;
-    tiles.forEach(tile => {
-      const hubHit = q && norm(tile.dataset.name).includes(q);
-      let shown = 0;
-      tile.querySelectorAll('.topics li').forEach(li => {
-        const hit = !q || hubHit || norm(li.textContent).includes(q);
-        li.hidden = !hit;
-        if (hit) shown++;
-      });
-      tile.hidden = shown === 0;
-      if (shown) any = true;
-    });
-    empty.hidden = any;
-  });
 
   // Reading bar on study pages
   const bar = header.querySelector('.progress');
