@@ -38,9 +38,9 @@
     if (e.key === 'Escape' && isOpen()) close(true);
   });
 
-  // Close when the reader clicks or tabs away from the header (desktop panel)
+  // Close when the reader clicks anywhere outside the menu box (the opener buttons toggle it themselves)
   document.addEventListener('pointerdown', e => {
-    if (isOpen() && !header.contains(e.target)) close(false);
+    if (isOpen() && !panel.contains(e.target) && !openers.some(b => b.contains(e.target))) close(false);
   });
   header.addEventListener('focusout', e => {
     if (isOpen() && !phone.matches && e.relatedTarget && !header.contains(e.relatedTarget)) close(false);
