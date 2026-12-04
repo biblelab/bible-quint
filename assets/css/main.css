@@ -347,22 +347,28 @@ section[id] { scroll-margin-top: var(--hh); }
 /* A divider line between A word for today and the topic cards, as wide as the page content */
 .start { padding-top: 0; }
 .start > .wrap { padding-top: var(--section); border-top: var(--border); }
-/* Each topic is one card in two joined halves: its picture, whole and with no colour over it, and its words on the hub colour.
-   There is no line where they meet: the picture fades into the colour. The halves swap sides row by row. No hover effect (user). */
-.hub-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(28px, 3.5vw, 48px); padding: 0; list-style: none; }
-.hub-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; border: var(--border); text-decoration: none; }
-.hub-card__art { aspect-ratio: 2 / 3; background: color-mix(in srgb, var(--c, var(--yellow)) 30%, var(--white)); }
-.hub-card__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hub-card__text { position: relative; display: flex; flex-direction: column; padding: clamp(16px, 1.8vw, 26px); background: var(--c); }
-.hub-card__text { --fade: var(--c); }
-.hub-card__text::before { content: ""; position: absolute; top: 0; bottom: 0; right: calc(100% - 1px); width: 55%; pointer-events: none; background: linear-gradient(to left, var(--fade), color-mix(in srgb, var(--fade) 55%, transparent) 40%, transparent); }
-.hub-card__name { font: 400 clamp(1.5rem, 1.1rem + 1vw, 2.25rem) / 1 var(--f-display); text-transform: uppercase; letter-spacing: -.01em; }
-.hub-card__line { margin-top: auto; padding-top: 16px; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
-.hub-card--play .hub-card__text { background: var(--ink); color: var(--white); }
-.hub-card--play .hub-card__text { --fade: var(--ink); }
-@media (width > 1100px) {
-  .hub-grid > li:nth-child(4n+3) .hub-card__art, .hub-grid > li:nth-child(4n) .hub-card__art { order: 2; }
-  .hub-grid > li:nth-child(4n+3) .hub-card__text::before, .hub-grid > li:nth-child(4n) .hub-card__text::before { right: auto; left: calc(100% - 1px); scale: -1 1; }
+/* Topic cards (user, after a reference): one wide card per topic. Words on a dark panel on the left, the photograph on the right. No hover lift. */
+.hub-grid { display: grid; gap: clamp(20px, 2.4vw, 32px); margin-top: clamp(28px, 3.5vw, 48px); padding: 0; list-style: none; }
+.hub-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: clamp(460px, 44vw, 600px); border: var(--border); box-shadow: 0 24px 40px -28px rgb(23 22 24 / .45); }
+.hub-card__text { display: flex; flex-direction: column; padding: clamp(24px, 3.2vw, 44px); background: var(--ink); color: var(--white); }
+.hub-card__text :focus-visible { outline-color: var(--white); }
+.hub-card__name { font: 400 clamp(2.25rem, 1.4rem + 3.2vw, 4.25rem) / .95 var(--f-display); text-transform: uppercase; letter-spacing: -.015em; }
+.hub-card__line { margin-top: 14px; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.4; }
+.hub-card__inside { margin-top: auto; padding-top: 32px; }
+.hub-card__label { margin-bottom: 12px; font: 500 var(--fs-note) / 1.2 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / .6); }
+.hub-card__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 32px); margin: 0; padding: 0; list-style: none; }
+.hub-card__list a { display: block; padding: 8px 0; border-top: 1px solid rgb(255 255 255 / .22); color: inherit; text-decoration: none; }
+.hub-card__list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hub-card__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(20px, 2.4vw, 28px); }
+.hub-card--play .hub-card__actions { margin-top: auto; }
+.hub-card .hub-card__go { background: var(--c, var(--yellow)); color: var(--ink); border-color: var(--c, var(--yellow)); }
+.hub-card .hub-card__alt { background: transparent; color: var(--white); border-color: var(--white); }
+.hub-card .btn:hover, .hub-card .btn:focus-visible { background: var(--white); color: var(--ink); border-color: var(--white); }
+.hub-card__art { position: relative; background: color-mix(in srgb, var(--c, var(--yellow)) 30%, var(--white)); }
+.hub-card__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+@media (width <= 800px) {
+  .hub-card { grid-template-columns: 1fr; min-height: 0; }
+  .hub-card__art { order: -1; aspect-ratio: 4 / 3; }
 }
 
 .questions { background: var(--off-white); }
@@ -411,9 +417,6 @@ section[id] { scroll-margin-top: var(--hh); }
 .closing .btn { margin-top: clamp(28px, 3vw, 40px); }
 
 @media (width <= 1100px) {
-  .hub-grid { grid-template-columns: 1fr; }
-  .hub-grid > li:nth-child(even) .hub-card__art { order: 2; }
-  .hub-grid > li:nth-child(even) .hub-card__text::before { right: auto; left: calc(100% - 1px); scale: -1 1; }
   .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (width <= 900px) {
@@ -425,8 +428,6 @@ section[id] { scroll-margin-top: var(--hh); }
 }
 @media (width <= 600px) {
   .q-grid, .trust__list { grid-template-columns: 1fr; }
-  .hub-grid { gap: 10px; }
-  .hub-card__line { font-size: .9375rem; }
   .q-card__front { min-height: 200px; }
 }
 
