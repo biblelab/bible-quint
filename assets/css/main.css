@@ -347,9 +347,10 @@ section[id] { scroll-margin-top: var(--hh); }
 /* A divider line between A word for today and the topic cards, as wide as the page content */
 .start { padding-top: 0; }
 .start > .wrap { padding-top: var(--section); border-top: var(--border); }
-/* Topic cards (user, after a reference): one wide card per topic. Words on a dark panel on the left, the photograph on the right. No hover lift. */
+/* Topic cards (user, after a reference): one wide card per topic. Words on a dark panel on the left, the photograph on the right,
+   shown whole (the photo panel has the photo's own 2:3 shape, so nothing is cut off). No hover lift. */
 .hub-grid { display: grid; gap: clamp(20px, 2.4vw, 32px); margin-top: clamp(28px, 3.5vw, 48px); padding: 0; list-style: none; }
-.hub-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: clamp(460px, 44vw, 600px); border: var(--border); box-shadow: 0 24px 40px -28px rgb(23 22 24 / .45); }
+.hub-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40%); border: var(--border); box-shadow: 0 24px 40px -28px rgb(23 22 24 / .45); }
 .hub-card__text { display: flex; flex-direction: column; padding: clamp(24px, 3.2vw, 44px); background: var(--ink); color: var(--white); }
 .hub-card__text :focus-visible { outline-color: var(--white); }
 .hub-card__name { font: 400 clamp(2.25rem, 1.4rem + 3.2vw, 4.25rem) / .95 var(--f-display); text-transform: uppercase; letter-spacing: -.015em; }
@@ -364,11 +365,11 @@ section[id] { scroll-margin-top: var(--hh); }
 .hub-card .hub-card__go { background: var(--c, var(--yellow)); color: var(--ink); border-color: var(--c, var(--yellow)); }
 .hub-card .hub-card__alt { background: transparent; color: var(--white); border-color: var(--white); }
 .hub-card .btn:hover, .hub-card .btn:focus-visible { background: var(--white); color: var(--ink); border-color: var(--white); }
-.hub-card__art { position: relative; background: color-mix(in srgb, var(--c, var(--yellow)) 30%, var(--white)); }
-.hub-card__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hub-card__art { position: relative; aspect-ratio: 2 / 3; background: color-mix(in srgb, var(--c, var(--yellow)) 30%, var(--white)); }
+.hub-card__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (width <= 800px) {
-  .hub-card { grid-template-columns: 1fr; min-height: 0; }
-  .hub-card__art { order: -1; aspect-ratio: 4 / 3; }
+  .hub-card { grid-template-columns: 1fr; }
+  .hub-card__art { order: -1; }
 }
 
 .questions { background: var(--off-white); }
