@@ -293,7 +293,8 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.015em; }
 /* Two columns on wide screens: words on the left, the right side is kept for later */
 .hero__grid { display: grid; gap: clamp(24px, 3vw, 48px); align-items: center; }
 @media (width > 900px) { .hero__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
-@media (width <= 900px) { .hero__side:empty { display: none; } }
+.hero__side img { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto 0; }
+@media (width <= 900px) { .hero__side:empty { display: none; } .hero__side img { max-width: min(78%, 420px); margin-inline: auto; } }
 .hero__line { display: block; }
 .swap { display: inline-grid; vertical-align: top; }
 .swap > span { grid-area: 1 / 1; justify-self: start; opacity: 0; transform: translateY(.3em); transition: opacity .25s ease-out, transform .25s ease-out; }
