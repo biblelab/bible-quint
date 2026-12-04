@@ -133,6 +133,19 @@
     cover();
   }
 
+  // How we read the Bible here: as the photograph comes up the screen, its frame opens from 6% side margins
+  // to the full width and the picture settles from 118% to its own size, tied to the scroll (GSAP ScrollTrigger).
+  // Readers who ask for less motion get the photograph still and full width.
+  const read = document.querySelector('.read__clip');
+  if (read && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.timeline({ scrollTrigger: { trigger: read, start: 'top bottom', end: 'top 15%', scrub: true } })
+        .fromTo(read, { clipPath: 'inset(0% 6%)' }, { clipPath: 'inset(0% 0%)', ease: 'none' }, 0)
+        .fromTo(read.querySelector('img'), { scale: 1.18 }, { scale: 1, ease: 'none' }, 0);
+    });
+  }
+
   document.querySelectorAll('.q-card').forEach(card => {
     const front = card.querySelector('.q-card__front');
     const back = card.querySelector('.q-card__back');
