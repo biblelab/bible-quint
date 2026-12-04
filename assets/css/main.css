@@ -350,26 +350,24 @@ section[id] { scroll-margin-top: var(--hh); }
 /* Topic cards (user, after the "What we do" stack on a reference site): one card per topic, 580px tall, words on the left and the
    photograph on the right, dark and white cards in turn. On desktop each card sticks under the header and the next one slides up over it,
    while the covered card shrinks a little and dims (site.js sets --p from 0 to 1). On phones they are plain cards in a column. */
-.start > .wrap > h2 { max-width: none; text-align: center; }
+.start > .wrap > h2, .start > .wrap > .band__lead { max-width: none; text-align: center; }
+.start > .wrap > .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
 .hub-grid { --card-h: 580px; max-width: 1100px; margin: clamp(28px, 3.5vw, 48px) auto 0; padding: 0; list-style: none; }
-.hub-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); overflow: hidden; background: var(--ink); color: var(--white); }
-.hub-card:nth-child(even) { border: var(--border); background: var(--white); color: var(--ink); }
+.hub-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); overflow: hidden; border: var(--border); background: var(--c, var(--yellow)); color: var(--ink); }
 .hub-card + .hub-card { margin-top: 16px; }
 .hub-card__text { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); }
-.hub-card:nth-child(odd) .hub-card__text :focus-visible { outline-color: var(--white); }
 .hub-card__name { font: 400 clamp(2rem, 1.3rem + 2.6vw, 3.25rem) / .95 var(--f-display); text-transform: uppercase; letter-spacing: -.015em; }
 .hub-card__line { margin-top: 12px; font-size: clamp(1rem, .95rem + .25vw, 1.125rem); line-height: 1.4; }
 .hub-card__inside { margin-top: auto; padding-top: 28px; }
-.hub-card__label { margin-bottom: 8px; font: 500 .75rem / 1.2 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
-.hub-card__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 24px; margin: 0; padding: 0; border-top: 1px solid rgb(128 128 128 / .3); list-style: none; }
-.hub-card__list a { display: block; padding: 6px 0 5px; border-bottom: 1px solid rgb(128 128 128 / .3); font-size: .9375rem; line-height: 1.35; color: inherit; text-decoration: none; }
+.hub-card__label { margin-bottom: 8px; font: 500 .75rem / 1.2 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.hub-card__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 24px; margin: 0; padding: 0; border-top: 1px solid rgb(23 22 24 / .25); list-style: none; }
+.hub-card__list a { display: block; padding: 6px 0 5px; border-bottom: 1px solid rgb(23 22 24 / .25); font-size: .9375rem; line-height: 1.35; color: inherit; text-decoration: none; }
 .hub-card__list a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hub-card__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.hub-card .hub-card__go { background: var(--c, var(--yellow)); color: var(--ink); border-color: var(--c, var(--yellow)); }
-.hub-card:nth-child(even) .hub-card__go { border-color: var(--ink); }
+.hub-card .hub-card__go { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .hub-card .hub-card__alt { background: transparent; color: inherit; border-color: currentColor; }
-.hub-card:nth-child(odd) .btn:hover, .hub-card:nth-child(odd) .btn:focus-visible { background: var(--white); color: var(--ink); border-color: var(--white); }
-.hub-card:nth-child(even) .btn:hover, .hub-card:nth-child(even) .btn:focus-visible { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.hub-card .hub-card__go:hover, .hub-card .hub-card__go:focus-visible { background: var(--white); color: var(--ink); }
+.hub-card .hub-card__alt:hover, .hub-card .hub-card__alt:focus-visible { background: var(--ink); color: var(--white); }
 .hub-card__art { position: relative; aspect-ratio: 1; background: color-mix(in srgb, var(--c, var(--yellow)) 30%, var(--white)); }
 .hub-card__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (width <= 800px) {
