@@ -319,7 +319,7 @@ section[id] { scroll-margin-top: var(--hh); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* A word for today: the verse on a dark card, then what it means for the day on a card in the study's colour */
-.today { background: var(--off-white); }
+.today { background: var(--white); }
 .today__grid { display: grid; gap: clamp(28px, 3.4vw, 44px); }
 .today__intro h2, .today__intro .band__lead { max-width: none; }
 .today__intro { text-align: center; }
@@ -344,7 +344,9 @@ section[id] { scroll-margin-top: var(--hh); }
 .today .btn { align-self: start; margin-top: auto; }
 .today__line { margin-bottom: 28px; }
 
-.start { border-top: var(--border-soft); }
+/* A divider line between A word for today and the topic cards, as wide as the page content */
+.start { padding-top: 0; }
+.start > .wrap { padding-top: var(--section); border-top: var(--border); }
 .hub-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(28px, 3.5vw, 48px); padding: 0; list-style: none; }
 .hub-card {
   display: flex; flex-direction: column; height: 100%; min-height: clamp(168px, 15vw, 220px); padding: 22px 24px 26px;
