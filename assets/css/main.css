@@ -320,7 +320,9 @@ section[id] { scroll-margin-top: var(--hh); }
 
 /* A word for today: the verse on a dark card, then what it means for the day on a card in the study's colour */
 .today { background: var(--off-white); }
-.today__grid { display: grid; gap: 32px clamp(28px, 4vw, 56px); grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; }
+.today__grid { display: grid; gap: clamp(28px, 3.4vw, 44px); }
+.today__intro h2, .today__intro .band__lead { max-width: none; }
+.today__intro .band__lead { font-size: 18px; }
 .today__item { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 .today__item[hidden] { display: none; }
 .today__card { display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); border: var(--border); }
@@ -334,7 +336,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .today__card .verse footer { margin-top: 20px; color: var(--yellow); }
 .today__arrow { z-index: 1; display: grid; place-items: center; align-self: center; width: 48px; height: 48px; margin-inline: -14px; background: var(--yellow); border: var(--border); }
 .today__topic { font: 400 var(--fs-h3) / 1.08 var(--f-display); letter-spacing: -.015em; text-transform: uppercase; }
-.today__line { margin-top: 16px; font-size: var(--fs-lead); line-height: 1.5; }
+.today__line { margin-top: 16px; font-size: 18px; line-height: 1.5; }
 .today .btn { align-self: start; margin-top: auto; }
 .today__line { margin-bottom: 28px; }
 
@@ -403,7 +405,7 @@ section[id] { scroll-margin-top: var(--hh); }
   .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (width <= 900px) {
-  .today__grid, .trust__grid { grid-template-columns: 1fr; }
+  .trust__grid { grid-template-columns: 1fr; }
 }
 @media (width <= 700px) {
   .today__item { grid-template-columns: 1fr; }
